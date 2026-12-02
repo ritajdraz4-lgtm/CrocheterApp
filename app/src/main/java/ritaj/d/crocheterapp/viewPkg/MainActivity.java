@@ -15,6 +15,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import ritaj.d.crocheterapp.R;
 import ritaj.d.crocheterapp.model.AppDataBase;
@@ -169,4 +172,35 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
+        if (savedInstanceState == null) {
+            replaceFragment(new HomeFragment());
+        }
+        bottomNav.setOnItemSelectedListener(item -> { // معالج الحدث عند اختيار عنصر من عناصر الشريط السفلي
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_home) {
+                replaceFragment(new HomeFragment());
+                return true;
+            } else if (itemId == R.id.nav_dashboard) {
+                replaceFragment(new DashboardFragment());
+                return true;
+            } else if (itemId == R.id.nav_settings) {
+                replaceFragment(new SettingsFragment());
+                return true;
+            }
+            return false;
+        });
     }
+
+    // دالة مساعدة لتبديل محتوى الـ FrameLayout
+    private void replaceFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
+    }
+}
