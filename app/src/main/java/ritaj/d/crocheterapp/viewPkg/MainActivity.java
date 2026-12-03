@@ -6,7 +6,10 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -177,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
-        // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
+        // عرض الصفحة الرئيسية صفحة افتراضية عند بدء التطبيق لأول مرة
         if (savedInstanceState == null) {
             replaceFragment(new HomeFragment());
         }
@@ -203,4 +206,40 @@ public class MainActivity extends AppCompatActivity {
                 .replace(R.id.fragment_container, fragment)
                 .commit();
     }
-}
+
+        //spnr1 تعريف صفة للكائن المرئي
+        // spnr1 تعريف صفة للكائن المرئي
+        private Spinner spnrOperations;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        // spnr2 وضع مؤشر الصفة على الكائن المرئي الموجود بواجهة المستعمل
+        spnrOperations = findViewById(R.id.spnrOperations);
+        // spnr3 بناء الوسيط وتحديد واجهة تنسيق لمعطى واحد
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(getApplicationContext(),
+                android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // spnr4 data source مصدر معطيات (ممكن ان يكون قائمة من قاعدة بيانات مثلا)
+        String[] ar = {"قسمة", "ضرب", "طرح", "جمع"};
+        // spnr5 تحديد المعطيات للوسيط
+        adapter.addAll(ar);
+        // spnr6 ربط الكائن المرئي بالوسيط
+        spnrOperations.setAdapter(adapter);
+
+        // معالج الحدث عند اختيار عنصر من القائمة
+        spnrOperations.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selected = parent.getItemAtPosition(position).toString();
+                Toast.makeText(MainActivity.this, "تم اختيار: " + selected, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+    }
+
+
