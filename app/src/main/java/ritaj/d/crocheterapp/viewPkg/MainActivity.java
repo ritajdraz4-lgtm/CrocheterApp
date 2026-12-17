@@ -30,6 +30,7 @@ import ritaj.d.crocheterapp.model.mySubjectTable.MySubjectQuery;
 public class MainActivity extends AppCompatActivity {
     private Button btnAddTaskScreen;
     private Button btnRegisterScreen;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -41,8 +42,10 @@ public class MainActivity extends AppCompatActivity {
         s1.setTitle("Math");
         MySubject s2 = new MySubject();
         s2.title = "Computers";
+
         subjectQuery.insert(s1);
         subjectQuery.insert(s2);
+
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -51,130 +54,69 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
-
-
-
-        // تعريف المتغيرات في أعلى الكلاس
-
-        private Spinner spnrOperations;
-
-
-
-
-
-
-
-            // 2. أزرار الانتقال للشاشات
-            btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
-            btnAddTaskScreen.setOnClickListener(view -> {
-                Intent i = new Intent(MainActivity.this, AddTaskActivity1.class);
-                startActivity(i);
-            });
-
-            btnRegisterScreen = findViewById(R.id.btnRegisterScreen);
-            btnRegisterScreen.setOnClickListener(view -> {
-                Intent i = new Intent(MainActivity.this, RegisterActivity.class);
-                startActivity(i);
-            });
-
-            // 3. إعداد القائمة السفلية (BottomNavigationView)
-            BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
-            if (savedInstanceState == null) {
-                replaceFragment(new HomeFragment());
-            }
-            bottomNav.setOnItemSelectedListener(item -> {
-                int itemId = item.getItemId();
-                if (itemId == R.id.nav_home) {
-                    replaceFragment(new HomeFragment());
-                    return true;
-                } else if (itemId == R.id.nav_dashboard) {
-                    replaceFragment(new DashboardFragment());
-                    return true;
-                } else if (itemId == R.id.nav_settings) {
-                    replaceFragment(new SettingsFragment());
-                    return true;
-                }
-                return false;
-            });
-
-            // 4. إعداد القائمة المنسدلة (Spinner)
-            spnrOperations = findViewById(R.id.spnrOperations);
-            ArrayAdapter<String> adapter = new ArrayAdapter<>(getApplicationContext(),
-                    android.R.layout.simple_spinner_item);
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            String[] ar = {"قسمة", "ضرب", "طرح", "جمع"};
-            adapter.addAll(ar);
-            spnrOperations.setAdapter(adapter);
-
-            spnrOperations.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                @Override
-                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                    String selected = parent.getItemAtPosition(position).toString();
-                    Toast.makeText(MainActivity.this, "تم اختيار: " + selected, Toast.LENGTH_SHORT).show();
-                }
-
-                @Override
-                public void onNothingSelected(AdapterView<?> parent) {
-                }
-            });
-        }
-
-        // بناء القائمة العلوية
-        @Override
-        public boolean onCreateOptionsMenu(Menu menu) {
-            getMenuInflater().inflate(R.menu.main_menu, menu);
-            return true;
-        }
-
-        // معالجة حدث اختيار عنصر من القائمة العلوية (تم تنفيذ المطلوب هنا بشكل صحيح)
-        @Override
-        public boolean onOptionsItemSelected(MenuItem item) {
-            if (item.getItemId() == R.id.itmSettings) {
-                Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
-                Intent i = new Intent(MainActivity.this, Settings.class);
-                startActivity(i);
-                return true;
-            }
-            if (item.getItemId() == R.id.itmSignOut) {
-                Toast.makeText(this, "Sign out", Toast.LENGTH_SHORT).show();
-                Intent i = new Intent(MainActivity.this, SignOut.class);
-                startActivity(i);
-                return true;
-            }
-            if (item.getItemId() == R.id.itmHistory) {
-                Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
-                Intent i = new Intent(MainActivity.this, History.class);
-                startActivity(i);
-                return true;
-            }
-            return super.onOptionsItemSelected(item);
-        }
-
-        // دالة مربع حوار تأكيد الخروج (نسخة واحدة نظيفة)
-        public void showYesNoDialog() {
-            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            builder.setTitle("Log out");
-            builder.setMessage("Are you sure?");
-
-            builder.setPositiveButton("Yes", (dialog, which) -> {
-                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
-                finish();
-            });
-
-            builder.setNegativeButton("No", (dialog, which) -> {
-                dialog.dismiss();
-            });
-
-            AlertDialog dialog = builder.create();
-            dialog.show();
-        }
-
-        // دالة مساعدة لتبديل محتوى الـ FrameLayout
-        private void replaceFragment(Fragment fragment) {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.fragment_container, fragment)
-                    .commit();
-        }
+        // 2. أزرار الانتقال للشاشات
+        btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
+        btnRegisterScreen = findViewById(R.id.btnRegisterScreen);
     }
 
+    public void onClickNextT(View v) {
+        Intent i = new Intent(MainActivity.this, AddTaskActivity1.class);
+        startActivity(i);
+    }
 
+    public void onClickNextR(View v) {
+        Intent i = new Intent(MainActivity.this, RegisterActivity.class);
+        startActivity(i);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.itmSettings) {
+            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(MainActivity.this, Settings.class);
+            startActivity(i);
+
+        }
+        if (item.getItemId() == R.id.itmSignOut) {
+            Toast.makeText(this, "Sign out", Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(MainActivity.this, SignOut.class);
+            startActivity(i);
+
+        }
+        if (item.getItemId() == R.id.itmHistory) {
+            Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(MainActivity.this, History.class);
+            startActivity(i);
+
+        }
+        return true;
+    }
+
+    public void showYesNoDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Log out");
+        builder.setMessage("Are you sure?");
+        builder.setNegativeButton("Yes", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+}
