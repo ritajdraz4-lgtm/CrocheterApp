@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "499652437477",
+    "project_id": "crocheterapp-679fa",
+    "storage_bucket": "crocheterapp-679fa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:499652437477:android:9b391d80f629693484bb0c",
+        "android_client_info": {
+          "package_name": "ritaj.d.crocheterapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2GSo2Fomzm5mpkbl-lwrOOXTAI4eStxE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
