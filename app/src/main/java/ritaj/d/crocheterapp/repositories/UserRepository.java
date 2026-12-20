@@ -62,36 +62,41 @@ public class UserRepository{
         MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
         // المرحلة 3: محاولة تسجيل الدخول في Firebase Authentication
         mAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
-                    //هل تم الدخول بنجاح؟
-                    if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
-                        // المرحلة 4: استخراج UID الخاص بالمستخدم الذي سجل دخوله بنجاح
-                        String uid = mAuth.getCurrentUser().getUid();
-                        // المرحلة 5: جلب بيانات المستخدم الكاملة من Firestore
-                        // المستند يُقرأ من مجموعة "users" باستخدام الـ UID كمعرّف
-                        db.collection("users").document(uid).get()
-                                .addOnCompleteListener(firestoreTask -> {
-                                    if (firestoreTask.isSuccessful() && firestoreTask.getResult() != null &&
-                                            firestoreTask.getResult().exists()) {
-                                        // المرحلة 6أ: المستند موجود - تحويله إلى كائن MyUser وإرساله
-                                        MyUser fetchedUser = firestoreTask.getResult().toObject(MyUser.class);
-                                        userLiveData.setValue(fetchedUser);//هذه النتيجة ستصل لجواب ال observe
-                                    } else {
-                                        // المرحلة 6ب: فشل الجلب أو المستند غير موجود - إرسال null
-                                        userLiveData.setValue(null);//هذه النتيجة ستصل لجواب ال observe
+            //هل تم الدخول بنجاح؟
+            if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
+                // المرحلة 4: استخراج UID الخاص بالمستخدم الذي سجل دخوله بنجاح
+                String uid = mAuth.getCurrentUser().getUid();
+                // المرحلة 5: جلب بيانات المستخدم الكاملة من Firestore
+                // المستند يُقرأ من مجموعة "users" باستخدام الـ UID كمعرّف
+                db.collection("users").document(uid).get()
+                        .addOnCompleteListener(firestoreTask -> {
+                            if (firestoreTask.isSuccessful() && firestoreTask.getResult() != null &&
+                                    firestoreTask.getResult().exists()) {
+                                // المرحلة 6أ: المستند موجود - تحويله إلى كائن MyUser وإرساله
+                                MyUser fetchedUser = firestoreTask.getResult().toObject(MyUser.class);
+                                userLiveData.setValue(fetchedUser);//هذه النتيجة ستصل لجواب ال observe
+                            } else {
+                                // المرحلة 6ب: فشل الجلب أو المستند غير موجود - إرسال null
+                                userLiveData.setValue(null);//هذه النتيجة ستصل لجواب ال observe
 
 
-                                    }
-                                });
-                        return userLiveData;
-                    }
-                    public FirebaseUser getCurrent () {
-                        return mAuth.getCurrentUser();
-                    }
-                    public void logout () {
-                        mAuth.signOut();
-                    }
-                }
+                            }
+                        });
+            } else {
+                userLiveData.setValue(null);
 
+            }
+
+        });
+        return userLiveData;
+    }
+    public FirebaseUser getCurrentUser(){
+        return mAuth.getCurrentUser();
+    }
+    public void logout(){
+        mAuth.signOut();
+    }
+}
 
 
 
