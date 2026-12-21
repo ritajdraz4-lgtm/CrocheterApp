@@ -2,11 +2,18 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".viewPkg.MainActivity">
 
+
+
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent">
     <Button
         android:id="@+id/btnAddTaskScreen"
         android:layout_width="326dp"
@@ -24,14 +31,7 @@
         tools:layout_editor_absoluteY="287dp" />
 
 
-
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-xmlns:app="http://schemas.android.com/apk/res-auto"
-android:id="@+id/main"
-android:layout_width="match_parent"
-android:layout_height="match_parent">
-
-<!-- مساحة عرض الصفحات (Fragments) -->
+    <!-- مساحة عرض الصفحات (Fragments) -->
 <FrameLayout
     android:id="@+id/fragment_container"
     android:layout_width="match_parent"
@@ -47,4 +47,4 @@ android:layout_height="match_parent">
     android:background="?android:attr/windowBackground"
     app:menu="@menu/bottom_nav_menu" />
 
-</RelativeLayout>
+

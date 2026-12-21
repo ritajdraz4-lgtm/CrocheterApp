@@ -40,7 +40,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         // Navigate back to Login Activity
         tvLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(RegisterActivity.this,sign_in.class);
+            Intent intent = new Intent(RegisterActivity.this, sign_in.class);
             startActivity(intent);
             finish();
         });

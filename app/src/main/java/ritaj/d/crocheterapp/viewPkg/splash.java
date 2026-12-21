@@ -4,13 +4,17 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.animation.AlphaAnimation;
 import android.widget.ImageView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import ritaj.d.crocheterapp.R;
 
 public class splash extends AppCompatActivity {
+    private static final String TAG = "LifecycleLab";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,4 +33,13 @@ public class splash extends AppCompatActivity {
             startActivity(intent);
             finish(); // Prevents going back to Splash Screen when pressing Back
         }, 2500);
-    }}
+    }
+
+    /*@Override
+
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy");
+        Toast.makeText(this, "onDestroy", Toast.LENGTH_SHORT).show();
+    }*/
+}
